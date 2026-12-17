@@ -14,7 +14,7 @@ Module StringTheoryColor
         Console.WriteLine($"R: {greenColor.R}, G: {greenColor.G}, B: {greenColor.B}")
         
         ' 2. Wavelength of green light (approximately 550nm)
-        Dim greenWavelength As Double = 550 ' nanometers
+        Dim greenWavelength As Integer = 550 ' nanometers
         Console.WriteLine("Green Light Wavelength: " & greenWavelength & " nm")
         
         ' 3. Frequency calculation (c = λν)
@@ -76,9 +76,9 @@ Module StringTheoryColor
     ' Convert RGB to HSL
     Function RGBtoHSL(r As Integer, g As Integer, b As Integer) As HSL
         Dim hsl As New HSL()
-        Dim rRatio As Double = r / 255.0
-        Dim gRatio As Double = g / 255.0
-        Dim bRatio As Double = b / 255.0
+        Dim rRatio As float = r / 255.0
+        Dim gRatio As float = g / 255.0
+        Dim bRatio As float = b / 255.0
         
         Dim max As Double = Math.Max(rRatio, Math.Max(gRatio, bRatio))
         Dim min As Double = Math.Min(rRatio, Math.Min(gRatio, bRatio))
@@ -111,9 +111,9 @@ Module StringTheoryColor
     ' Convert RGB to CMYK
     Function RGBtoCMYK(r As Integer, g As Integer, b As Integer) As CMYK
         Dim cmyk As New CMYK()
-        Dim rRatio As Double = r / 255.0
-        Dim gRatio As Double = g / 255.0
-        Dim bRatio As Double = b / 255.0
+        Dim rRatio As float = r / 255.0
+        Dim gRatio As float = g / 255.0
+        Dim bRatio As float = b / 255.0
         
         Dim k As Double = 1 - Math.Max(rRatio, Math.Max(gRatio, bRatio))
         Dim c As Double = (1 - rRatio - k) / (1 - k)
